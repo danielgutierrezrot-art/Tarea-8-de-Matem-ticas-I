@@ -1,0 +1,760 @@
+---
+title: "Análisis combinatorio"
+lang: es
+format:
+  html:
+    toc: true
+    toc-location: left
+    toc-title: "Ejercicios"
+    code-fold: show
+    code-tools: true
+    embed-resources: true
+---
+## Ejercicio 1
+
+Calcular:
+
+$$\frac{8!}{5!3!}$$
+
+```{python}
+import math
+resultado = math.comb(8,5)
+print(f"El resultado es: {resultado}")
+```
+
+## Ejercicio 2
+Calcular:
+\(a) $$\frac{240!}{50!190!}$$
+
+```{python}
+import math
+
+res_a = math.comb(240, 50)
+print(f"El resultado es: {res_a:.7E}")
+```
+
+\(b) $$\frac{170!}{145!50!}$$
+
+```{python}
+import math
+res_b = math.factorial(170) / (math.factorial(145) * math.factorial(50))
+print(f"El resultado es: {res_b:.7E}")
+```
+
+\(c) $$\frac{543! - 538!}{540!}$$
+
+```{python}
+import math
+res_c = (math.factorial(543) - math.factorial(538)) / math.factorial(540)
+print(f"El resultado es: {res_c:.7E}")
+```
+## Ejercicio 3
+
+$\frac{10!}{9!}$
+```{python}
+import math
+resultado=math.comb(10,9)
+print(f"El resultado es:{resultado}")
+```
+## Ejercicio 4
+Standard automobile license plates in a country display 2 numbers, followed by 2 letters, followed by 3 numbers. How many different standard plates are possible in this system?
+
+```{python}
+resultado = 10**5 * 26**2
+print(f"Son {resultado} combinaciones posibles de placas")
+```
+## Ejercicio 5
+A true-false test contains 19 questions. In how many different ways can the 19-question test be answered?
+```{python}
+import math
+respuesta= 2**19
+print(f"{respuesta} diferentes maneras de responder el examen")
+```
+## Ejercicio 6
+Suppose that 883 tennis players want to play an elimination tournament. That means: they pair up, at random, for each round; if the number of players before the round begins is odd, one of them, chosen at random, sits out that round. The winners of each round, and the odd one who sat it out (if there was an odd one), play in the next round, till, finally, there is only one winner, the champion. What is the total number of matches to be played altogether, in all the rounds of the tournament?
+```{python}
+jugadores = 883
+partidos = 0
+
+while jugadores > 1:
+    partidos += jugadores // 2
+    jugadores = jugadores - jugadores // 2
+
+print(f"{partidos} partidos en total")
+```
+## Ejercicio 7
+At a restaurant there are 5 kinds of pasta and 2 ttypes of sauce.
+How many different ways can a customer order one kind of pasta and one type of sauce?
+
+```{python}
+pastas = 5
+salsas = 2
+resultado = pastas * salsas
+print(f"Son {resultado} combinaciones posibles")
+```
+## Ejercicio 8
+Michelle chooses one square and one circular disk from the squares and disks shown below.
+
+![Combinaciones](problema8.png){#fig-problema8}
+
+How many different ways can Michelle choose one square and one disk?
+```{python}
+cuadrado = 4
+circulo = 2
+resultado = cuadrado*circulo
+print(f"Son {resultado} combinaciones posibles")
+```
+## Ejercicio 9
+ A test contains eight true/false questions. Assuming you attempt each question, in how many different ways could you answer the test?
+
+```{python}
+import math
+respuesta= 2**8
+print(f"{respuesta} diferentes maneras de responder el examen")
+```
+
+## Ejercicio 10
+
+James owns 7 different mathematics books and 5 different computer science books and wish to fill 5 positions on a shelf. If the first 2 positions are to be occupied by math books and the last 3 by computer science books, in how many ways can this be done?
+
+```{python}
+import math
+
+resultado = math.perm(7, 2) * math.perm(5, 3)
+print(f"Son {resultado} formas de llenar la estantería")
+```
+
+## Ejercicio 11
+
+A company has 3500 employees. Each employee is to be given an ID number that consists of one letter followed by 2 digits.
+How many different ID numbers are possible?
+
+```{python}
+resultado = 26 * 10**2
+print(f"Son {resultado} numeros de identificacion posibles")
+```
+
+Is it possible to give each employee a different ID number using this scheme?
+```{python}
+resultado = 26 * 10**2
+empleados = 3500
+
+if resultado >= empleados:
+    print("Sí es posible")
+else:
+    print("No es posible")
+```
+
+## Ejercicio 12
+A fair 6-sided die is rolled 5 times and the resulting sequence of 5 numbers is recorded. How many different sequences are possible?
+$$6^5$$
+
+```{python}
+a = 6**5
+print(f"Son posibles {a} secuencias diferentes")
+```
+
+How many different sequences consist entirely of even numbers?
+$$3^5$$
+
+```{python}
+b = 3**5
+print(f"Son {b} secuencias diferentes que están formadas enteramente por números pares")
+```
+
+How many different sequences are possible if the first, third, and fourth numbers must be the same?
+$$6^3$$
+
+```{python}
+c = 6**3
+print(f"Son {c} secuencias diferentes que el primer, tercer y cuarto número son iguales")
+```
+
+## Ejercicio 13
+How many ways can a team of 30 hockey players choose a captain and two alternate captains?
+$$30 \cdot \frac{29!}{2!\,27!}$$
+
+```{python}
+import math
+resultado = 30 * math.comb(29, 2)
+print(f"Son {resultado} formas de elegir al capitán y a los dos alternos")
+```
+## Ejercicio 14
+Find how many positive integers with exactly four decimal digits, that is, positive integers between 1000 and 9999 inclusive, have the following properties:
+
+\(a) are divisible by 5 or by 7
+$$N(5 \cup 7) = N(5) + N(7) - N(35) = 1800 + 1286 - 257 = 2829$$
+
+\(b) are divisible by 5 and by 7
+$$N(35) = 285 - 28 = 257$$
+
+(c) are divisible by 5 but not by 7.
+$$N(5) - N(35) = 1800 - 257 = 1543$$
+
+(d) have distinct digits
+$$9 \cdot 9 \cdot 8 \cdot 7 = 4536$$
+
+
+## Ejercicio 15
+How many different 8-letter permutations can be formed from 6 identical H's and two identical T's?
+
+$$\frac{8!}{6!2!}$$
+
+```{python}
+import math
+resultado =math.comb(8,6)
+print(f"Serian {resultado} formas posibles")
+```
+
+## Ejercicio 16
+A boy has 3 red, 4 yellow and 2 green marbles. In how many ways can the boy arrange the marbles in a line if:
+
+\(a) Marbles of the same color are indistinguishable?
+
+$$\frac{9!}{3!\,4!\,2!}$$
+
+```{python}
+import math
+
+a = math.factorial(9) // (math.factorial(3) * math.factorial(4) * math.factorial(2))
+print(f"a) Son {a} maneras de ordenar en donde las canicas son indistinguibles")
+```
+
+\(b) All marbles have different sizes?
+
+$$9!$$
+
+```{python}
+b = math.factorial(9)
+print(f"b) Son {b}")
+```
+## Ejercicio 17
+How many different ways can a race with 5 runners be completed? (Assume there is no tie.)
+
+$$5!$$
+```{python}
+import math
+
+resultado = math.factorial(5)
+print(f"Son {resultado} formas de terminar la carrera")
+```
+## Ejercicio 18
+In how many ways can 3 different novels, 2 different mathematics books, and 1 biology book be arranged on a bookshelf if
+
+\(a) the books can be arranged in any order?
+
+$6!$
+
+```{python}
+import math
+
+a = math.factorial(6)
+print(f"a) {a}")
+```
+
+\(b) the mathematics books must be together and the novels must be together?
+
+$3! \cdot 3! \cdot 2!$
+
+```{python}
+b = math.factorial(3) * math.factorial(3) * math.factorial(2)
+print(f"b) {b}")
+```
+
+\(c) the mathematics books must be together but the other books can be arranged in any order?
+
+$$5! \cdot 2!$$
+
+```{python}
+c = math.factorial(5) * math.factorial(2)
+print(f"c) {c}")
+```
+## Ejercicio 19
+In a baseball league of 10 teams, how many games are needed to complete the schedule if each team plays 12 games with each other?
+
+$$12 \cdot \binom{10}{2} = 12 \cdot \frac{10!}{2!\,8!}$$
+
+```{python}
+import math
+
+resultado = 12 * math.comb(10, 2)
+print(f"Se necesitan {resultado} juegos")
+```
+## Ejercicio 20
+How many 4-element subsets containing the letter A can be formed from the set $\{A, B, C, D, E, F, G\}$?
+
+$\binom{6}{3} = \frac{6!}{3!\,3!}$
+
+```{python}
+import math
+
+resultado = math.comb(6, 3)
+print(f"Son {resultado} subconjuntos")
+```
+## Ejercicio 21
+Five people applied for jobs at a store. Only two of these people will be hired. The number of different pairs of people who could be hired is:
+
+$$\binom{5}{2} = \frac{5!}{2!\,3!}$$
+
+```{python}
+import math
+
+resultado = math.comb(5, 2)
+print(f"Son {resultado} parejas posibles")
+```
+## Ejercicio 22
+How many ways can 4 CD's be chosen from a case of 10 CDs?
+
+$$\binom{10}{4} = \frac{10!}{4!\,6!}$$
+
+```{python}
+import math
+
+resultado = math.comb(10, 4)
+print(f"Son {resultado} formas de elegir los CDs")
+```
+## Ejercicio 23
+How many words can we build using exactly 4 A's, 4 B's and 4 C's if the first 4 letters cannot be A's, the second 4 letters cannot be B's and the third 4 letters cannot be C's?
+
+$$\sum_{k=0}^{4} \left( \frac{4!}{k!\,(4-k)!} \right)^3$$
+
+```{python}
+import math
+
+resultado = sum((math.factorial(4) // (math.factorial(k) * math.factorial(4 - k)))**3 for k in range(5))
+print(f"Se pueden construir {resultado} palabras")
+```
+## Ejercicio 24
+The annual National No Spying Day is celebrated at KAOS headquarters this year. There are 8 Control agents and 22 KAOS agents attending. How many ways can we choose a team of 5 agents if 3 team members need to be from Control and 2 from KAOS?
+
+$$\frac{8!}{3!\,5!} \cdot \frac{22!}{2!\,20!}$$
+
+```{python}
+import math
+
+a = math.factorial(8) // (math.factorial(3) * math.factorial(5)) * math.factorial(22) // (math.factorial(2) * math.factorial(20))
+print(f"a) {a}")
+```
+
+How many ways can we choose a team of 5 agents if at least 1 team member needs to be from Control?
+
+$$\frac{30!}{5!\,25!} - \frac{22!}{5!\,17!}$$
+
+```{python}
+import math
+b = math.factorial(30) // (math.factorial(5) * math.factorial(25)) - math.factorial(22) // (math.factorial(5) * math.factorial(17))
+print(f"b) {b}")
+```
+## Ejercicio 25
+There are nine different positions on a baseball team. If a team has 15 players how many different line-ups can the team make?
+
+$$P(15,9) = \frac{15!}{6!} = 1\,816\,214\,400$$
+
+```{python}
+import math
+alineaciones = math.perm(15, 9)
+print(f"Son {alineaciones} alineaciones")
+```
+
+Baseball games consist of nine innings. A team wants to change its line-up every inning. If no game goes to extra innings, and a season consists of 119 games, how many complete seasons can the team play without repeating a line-up?
+
+$$\left\lfloor \frac{15!/6!}{119 \cdot 9} \right\rfloor$$
+
+```{python}
+import math
+alineaciones = math.perm(15, 9)
+temporadas = alineaciones // (119 * 9)
+print(f"Son {temporadas} temporadas completas")
+```
+## Ejercicio 26
+A standard deck of cards consists of four suits (clubs, diamonds, hearts, and spades), with each suit containing 13 cards (ace, two through ten, jack, queen, and king) for a total of 52 cards in all.
+
+How many 7-card hands will consist of exactly 2 hearts and 3 clubs?
+
+$$\frac{13!}{2!\,11!} \cdot \frac{13!}{3!\,10!} \cdot \frac{26!}{2!\,24!} = 78 \cdot 286 \cdot 325$$
+
+```{python}
+import math
+resultado = math.comb(13, 2) * math.comb(13, 3) * math.comb(26, 2)
+print(f"Son {resultado} manos posibles")
+```
+## Ejercicio 27
+In how many ways can a person invite 3 out of their 12 closest friends to a dinner party?
+
+$$\binom{12}{3} = \frac{12!}{3!\,9!}$$
+
+```{python}
+import math
+resultado = math.comb(12, 3)
+print(f"Son {resultado} formas de invitar a los amigos")
+```
+## Ejercicio 28
+A company received a shipment of 40 laser printers, including 7 that are defective. 3 of these printers are selected to be used in the copy room.
+
+\(a) ¿Cuántas selecciones se pueden hacer?
+
+$$\frac{40!}{3!\,37!}$$
+
+```{python}
+import math
+total = math.comb(40, 3)
+print(f"Son {total} selecciones posibles")
+```
+
+\(b) ¿Cuántas selecciones no tienen impresoras defectuosas?
+
+$$\frac{33!}{3!\,30!}$$
+
+```{python}
+sin_defectuosas = math.comb(33, 3)
+print(f"Son {sin_defectuosas} selecciones sin defectuosas")
+```
+## Ejercicio 29
+A standard deck of cards consists of four suits, with each suit containing 13 cards, for a total of 52 cards. How many 5-card hands will consist of exactly 2 kings and 2 queens?
+
+$$\frac{4!}{2!\,2!}\cdot\frac{4!}{2!\,2!}\cdot\frac{44!}{1!\,43!}$$
+
+```{python}
+import math
+manos = math.comb(4, 2) * math.comb(4, 2) * math.comb(44, 1)
+print(f"Son {manos} manos posibles")
+```
+## Ejercicio 30
+A pizza parlor offers a choice of 16 different toppings. How many 5-topping pizzas are possible?
+
+$$\frac{16!}{5!\,11!}$$
+
+```{python}
+import math
+pizzas = math.comb(16, 5)
+print(f"Son {pizzas} pizzas posibles")
+```
+## Ejercicio 31
+A computer is printing out subsets of a 6 element set (possibly including the empty set).
+
+\(a) At least how many sets must be printed to be sure of having at least 2 identical subsets on the list?
+
+$$2^6 + 1$$
+
+```{python}
+subconjuntos = 2 ** 6
+minimo = subconjuntos + 1
+print(f"Se deben imprimir {minimo} conjuntos")
+
+```
+\(b) At least how many identical subsets are printed if there are 193 subsets on the list?
+
+$$\left\lceil \frac{193}{64} \right\rceil = 4$$
+
+```{python}
+import math
+identicos = math.ceil(193 / subconjuntos)
+print(f"Al menos {identicos} subconjuntos idénticos")
+```
+## Ejercicio 32
+\(a) Among 46 people at least how many were born in the same month?
+
+$$\left\lceil \frac{46}{12} \right\rceil$$
+
+```{python}
+import math
+meses = 12
+personas = 46
+minimo = math.ceil(personas / meses)
+print(f"Al menos {minimo} personas nacieron en el mismo mes")
+```
+\(b) Assuming that no one is born on Feb. 29, how many people should be selected to guarantee that at least 10 were born on the same day?
+
+$$\frac{n}{365} > 9 \Rightarrow n > 9 \cdot 365 = 3285 \Rightarrow n= 3286$$
+
+```{python}
+dias = 365
+n = 9 * dias + 1
+print(f"Se deben seleccionar {n} personas")
+```
+## Ejercicio 33
+A bowl contains 5 red balls and 5 blue balls. A woman selects balls at random without looking at them.
+
+\(a) How many balls must she select (minimum) to be sure of having at least three blue balls?
+
+$$5 + 3$$
+
+```{python}
+rojas = 5
+azules_deseadas = 3
+minimo_a = rojas + azules_deseadas
+print(f"Debe sacar {minimo_a} bolas")
+```
+
+\(b) How many balls must she select (minimum) to be sure of having at least three balls of the same color?
+
+```{python}
+colores = 2
+iguales = 3
+minimo_b = (iguales - 1) * colores + 1
+print(f"Debe sacar {minimo_b} bolas")
+```
+
+## Ejercicio 34
+Supongamos que $N(A)=30$, $N(B)=20$ y $N(A\cap B)=6$
+Calcular $$N(A\cup B)$$
+
+$N(A\cup B)= N(A) + N(B) - N(A\cap B) = 30 + 20 - 6 = 44$
+
+## Ejercicio 35
+SSupongamos que $N(A)=100$, $N(B)=200$, $N(C)=300$, $N(A\cap B)=10$, $N(A\cap C)=15$, $N(B\cap C)=20$ y $N(A\cap B\cap C)=5$.
+
+Calcular $N(A\cup B\cup C)$
+
+$$
+\begin{aligned}
+N(A\cup B\cup C) &= N(A)+N(B)+N(C)-N(A\cap B)-N(A\cap C)-N(B\cap C)+N(A\cap B\cap C) \\
+&= 100+200+300-10-15-20+5 \\
+&= 560
+\end{aligned}
+$$
+
+## Ejercicio 36
+A random sample of 330 people showed that 120 people like Italian food, 210 people like Mexican food, and 220 people like American food. If 60 like both Italian and Mexican, 75 like both Italian and American, and 100 like both Mexican and American, how many people like all three?
+$N(I\cap M\cap A) = 330 - (120 + 210 + 220) + (60 + 75 + 100)$
+
+```{python}
+italian = 120
+mexican = 210
+american = 220
+
+italian_mexican = 60
+italian_american = 75
+mexican_american = 100
+
+total = 330
+
+resultado= (
+    total
+    - (italian + mexican + american)
+    + (italian_mexican + italian_american + mexican_american))
+print(f"A {resultado} personas les gustan las tres comidas: italiana, mexicana y americana")
+```
+## Ejercicio 37
+How many elements are in the union of four sets if each of the sets has 100 elements, each pair of sets share 51 elements, each triple of sets shares 23 elements and there are 5 elements in all four sets.
+
+$$N(A\cup B\cup C\cup D) = \binom{4}{1}(100) - \binom{4}{2}(51) + \binom{4}{3}(23) - \binom{4}{4}(5)$$
+```{python}
+import math
+union = (math.comb(4, 1) * 100
+         - math.comb(4, 2) * 51
+         + math.comb(4, 3) * 23
+         - math.comb(4, 4) * 5)
+print(f"Son {union} elementos en la unión")
+```
+## Ejercicio 38
+One of Shakespeare's sonnets has a verb in 13 of its 14 lines, an adjective in 10 lines, and both in 9 lines.
+
+(a) How many lines have a verb but no adjective?
+
+$N(V) - N(V\cap A) = 13 - 9 = 4$
+
+(b) How many lines have an adjective but no verb?
+
+$N(A) - N(V\cap A) = 10 - 9 = 1$
+
+(c) How many have neither an adjective nor a verb?
+
+$14 - N(V\cup A) = 14 - (13 + 10 - 9) = 0$
+
+## Ejercicio 39
+How many elements are contained in each of the following sets?
+
+![Diagrama de Venn](problema39.png)
+
+Del diagrama: 
+$N(A\cap B\cap C)=12$, $N(A\cap B)=6+12$, $N(A\cap C)=8+12$, $N(B\cap C)=7+12$.
+
+$N(A) = 11 + 6 + 8 + 12 = 37$
+
+$N(B) = 16 + 6 + 7 + 12 = 41$
+
+$N(C) = 6 + 8 + 7 + 12 = 33$
+
+$N(U) = 11 + 16 + 6 + 6 + 8 + 7 + 12 + 13 = 79$
+
+$$N(\overline{\overline{A}\cup\overline{B}}\cap C) = N(A\cap B\cap C) = 12$$
+
+$$N(\overline{\overline{C}\cup A\cup B}) = N(C\cap\overline{A}\cap\overline{B}) = 33 - 8 - 7 - 12 = 6$$
+
+## Ejercicio 40
+There are 369 students in a college who have taken a course in calculus, 229 who have take a course in discrete mathematics, and 102 who have taken a course in both calculus and discrete mathematics.
+
+How many students at this college have taken a course in either calculus or discrete mathematics?
+
+$N(C\cup D) = N(C) + N(D) - N(C\cap D) = 369 + 229 - 102 = 496$
+
+## Ejercicio 41
+A company conducted a marketing survey of college students and found that 170 own a bicycle and 121 owned a car. If 24 of those surveyed own both a car and a bicycle, how many interviewed have a car or a bicycle?
+$N(B\cup C) = N(B) + N(C) - N(B\cap C) = 170 + 121 - 24 = 267$
+
+## Ejercicio 42
+A company conducted a marketing survey of its clientele and found that 223 own an iPhone and 115 own an iPad. If 25 clients own both an iPhone and an iPad, how many interviewed have an iPhone or an iPad?
+
+$N(A\cup B) = N(A) + N(B) - N(A\cap B) = 223 + 115 - 25 = 313$
+
+## Ejercicio 43
+Of the 1122 biologists at a biotechnology company, 274 study insulin production and 112 study biological warfare. If 19 study both insulin production and biological warfare, how many biologists study neither of these subjects?
+
+$N(I\cup G) = 274 + 112 - 19 = 367$
+$N(\overline{I\cup G}) = 1122 - 367 = 755$
+
+```{python}
+total = 1122
+insulina = 274
+guerra = 112
+ambos = 19
+
+union = insulina + guerra - ambos
+ninguno = total - union
+
+print("Union:", union)
+print("Ninguno:", ninguno)
+```
+## Ejercicio 44
+In a certain class there are a total of 45 majors in mathematics, 15 majors in philosophy, and 7 students who are double-majoring in both mathematics and philosophy. Suppose that there are 551 students in the entire class.
+
+(a) How many are majoring in neither of these subjects?
+
+$N(M\cup F) = 45 + 15 - 7 = 53$
+
+$551 - 53 = 498$
+
+(b) How many students are majoring in mathematics alone?
+
+$N(M) - N(M\cap F) = 45 - 7 = 38$
+
+## Ejercicio 45
+A company conducted a marketing survey for families with young children and found that 105 families own a Nintendo DS and 185 families own a Nintendo Wii. If 23 own a Wii and a DS, how many own either a Wii or DS, but not both?
+
+$N(D) + N(W) - 2N(D\cap W) = 105 + 185 - 2(23) = 244$
+
+## Ejercicio 46
+A survey of 1,000 employees in a company revealed that 259 like rock music, 388 like pop music, 129 like jazz, 113 like pop and rock music, 40 like jazz and rock, 34 like pop and jazz, and 11 employees like all three.
+
+(a) How many employees do not like jazz, pop, or rock music?
+
+$N(R \cup P \cup J) = 259 + 388 + 129 - 113 - 40 - 34 + 11 = 600$
+
+$1000 - N(R \cup P \cup J) = 1000 - 600 = 400$
+
+(b) How many employees like pop but not jazz?
+
+$N(P) - N(P \cap J) = 388 - 34 = 354$
+
+## Ejercicio 47
+A company conducted a survey of 1,000 investors and found that 660 investors get the company newsletter in the mail, 511 get the electronic copy of the newsletter in their email, and 320 receive both the paper and electronic version of the newsletter.
+
+(a) How many investors do not receive the newsletter at all?
+
+$N(M \cup E) = 660 + 511 - 320 = 851$
+
+$1000 - N(M \cup E) = 1000 - 851 = 149$
+
+(b) How many investors receive the electronic version only?
+
+$N(E) - N(M \cap E) = 511 - 320 = 191$
+
+## Ejercicio 48
+Count the number of functions $\varphi : \{-8,-7,\dots,-3\} \to \{-8,-7,\dots,-3\}$ so that
+
+i) $\varphi$ is one-to-one and $\varphi(-3) = -3$
+
+$5!$
+
+```{python}
+import math
+
+i = math.factorial(5)
+print(f"i) {i}")
+```
+
+ii) $\varphi$ is one-to-one and $\varphi(-3) \neq -3$
+
+$6! - 5!$
+
+```{python}
+import math
+ii = math.factorial(6) - math.factorial(5)
+print(f"ii) {ii}")
+```
+## Ejercicio 49
+A secret code for a bank vault consists of 4 letters, then 4 digits and then 3 more letters.
+
+\(a) How many different codes are possible?
+$26^4 \cdot 10^4 \cdot 26^3 = 26^7 \cdot 10^4$
+
+```{python}
+import math
+
+letras = 26
+digitos = 10
+
+resultado_a = letras**4 * digitos**4 * letras**3
+print("a)", resultado_a)
+```
+
+\(b) How many codes are possible if repeating letters and digits is not allowed?
+
+$P(26,7) \cdot P(10,4) = (26\cdot25\cdot24\cdot23\cdot22\cdot21\cdot20)(10\cdot9\cdot8\cdot7)$
+
+```{python}
+import math
+resultado_b = math.perm(26, 7) * math.perm(10, 4)
+print("b)", resultado_b)
+```
+
+\(c) How many codes are possible if repeats are not allowed and the first letter must be 'Z' and the third digit must be '8'?
+$P(25,6) \cdot P(9,3) = (25\cdot24\cdot23\cdot22\cdot21\cdot20)(9\cdot8\cdot7)$
+
+```{python}
+import math
+resultado_c = math.perm(25, 6) * math.perm(9,3)
+print("c)", resultado_c)
+```
+
+\(d) If the wrong code is entered the vault automatically locks and the alarm sounds. Suppose repeating letters and digits are allowed in the code. What is the probability of a thief breaking into the vault if the thief has no prior knowledge of the secret code?
+
+```{python}
+total_codigos = 26**7 * 10**4
+probabilidad = 1 / total_codigos
+print("d)", probabilidad)
+```
+
+## Ejercicio 50
+A DNA sequence can be represented as a string of the letters ACTG (short for adenine, cytosine, guanine, and thymine).
+
+\(a) How many DNA sequences are exactly 28 letters long?
+
+$4^{28}$
+
+```{python}
+import math
+res_a = 4**28
+print(f"{res_a} secuencias de ADN")
+```
+
+\(b) Given a DNA sequence of length 28, how many single letter mutations are possible?
+
+$$\binom{28}{1} \cdot 3 = \frac{28!}{1!\,27!} \cdot 3$$
+
+```{python}
+import math
+res_b = math.comb(28, 1) * 3
+print(f"{res_b} mutaciones de una letra")
+```
+
+\(c) Given a DNA sequence of length 28, how many double letter mutations are possible?
+  $$\binom{28}{2} \cdot 3^2$$
+
+```{python}
+import math
+res_c = math.comb(28, 2) * (3**2)
+print(f"{res_c} mutaciones de dos letras")
+```
+
