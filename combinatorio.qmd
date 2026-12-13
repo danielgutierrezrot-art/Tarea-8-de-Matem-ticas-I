@@ -346,7 +346,7 @@ print(f"b) {b}")
 ## Ejercicio 25
 There are nine different positions on a baseball team. If a team has 15 players how many different line-ups can the team make?
 
-$$P(15,9) = \frac{15!}{6!} = 1\,816\,214\,400$$
+$$P(15,9) = \frac{15!}{6!}$$
 
 ```{python}
 import math
