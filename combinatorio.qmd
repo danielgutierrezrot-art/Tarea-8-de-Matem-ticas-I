@@ -316,12 +316,10 @@ print(f"Son {resultado} formas de elegir los CDs")
 ## Ejercicio 23
 How many words can we build using exactly 4 A's, 4 B's and 4 C's if the first 4 letters cannot be A's, the second 4 letters cannot be B's and the third 4 letters cannot be C's?
 
-$$\sum_{k=0}^{4} \left( \frac{4!}{k!\,(4-k)!} \right)^3$$
+$$1^3 + 4^3 + 6^3 + 4^3 + 1^3$$
 
 ```{python}
-import math
-
-resultado = sum((math.factorial(4) // (math.factorial(k) * math.factorial(4 - k)))**3 for k in range(5))
+resultado = 1**3 + 4**3 + 6**3 + 4**3 + 1**3
 print(f"Se pueden construir {resultado} palabras")
 ```
 ## Ejercicio 24
@@ -465,7 +463,7 @@ print(f"Al menos {minimo} personas nacieron en el mismo mes")
 ```
 \(b) Assuming that no one is born on Feb. 29, how many people should be selected to guarantee that at least 10 were born on the same day?
 
-$$\frac{n}{365} > 9 \Rightarrow n > 9 \cdot 365 = 3285 \Rightarrow n= 3286$$
+$$9 \cdot 365 + 1 = 3286$$
 
 ```{python}
 dias = 365
@@ -538,13 +536,15 @@ print(f"A {resultado} personas les gustan las tres comidas: italiana, mexicana y
 ## Ejercicio 37
 How many elements are in the union of four sets if each of the sets has 100 elements, each pair of sets share 51 elements, each triple of sets shares 23 elements and there are 5 elements in all four sets.
 
-$$N(A\cup B\cup C\cup D) = \binom{4}{1}(100) - \binom{4}{2}(51) + \binom{4}{3}(23) - \binom{4}{4}(5)$$
+$$N(A\cup B\cup C\cup D) = \frac{4!}{1!\,3!}(100) - \frac{4!}{2!\,2!}(51) + \frac{4!}{3!\,1!}(23) - \frac{4!}{4!\,0!}(5)$$
 ```{python}
 import math
-union = (math.comb(4, 1) * 100
-         - math.comb(4, 2) * 51
-         + math.comb(4, 3) * 23
-         - math.comb(4, 4) * 5)
+def comb(n, k):
+    return math.factorial(n) // (math.factorial(k) * math.factorial(n - k))
+union = (comb(4, 1) * 100
+         - comb(4, 2) * 51
+         + comb(4, 3) * 23
+         - comb(4, 4) * 5)
 print(f"Son {union} elementos en la unión")
 ```
 ## Ejercicio 38
@@ -701,7 +701,7 @@ print("a)", resultado_a)
 
 \(b) How many codes are possible if repeating letters and digits is not allowed?
 
-$P(26,7) \cdot P(10,4) = (26\cdot25\cdot24\cdot23\cdot22\cdot21\cdot20)(10\cdot9\cdot8\cdot7)$
+$$P(26,7) \cdot P(10,4)$$
 
 ```{python}
 import math
@@ -710,7 +710,7 @@ print("b)", resultado_b)
 ```
 
 \(c) How many codes are possible if repeats are not allowed and the first letter must be 'Z' and the third digit must be '8'?
-$P(25,6) \cdot P(9,3) = (25\cdot24\cdot23\cdot22\cdot21\cdot20)(9\cdot8\cdot7)$
+$$P(25,6) \cdot P(9,3)$$
 
 ```{python}
 import math
@@ -741,7 +741,7 @@ print(f"{res_a} secuencias de ADN")
 
 \(b) Given a DNA sequence of length 28, how many single letter mutations are possible?
 
-$$\binom{28}{1} \cdot 3 = \frac{28!}{1!\,27!} \cdot 3$$
+$$\frac{28!}{1!\,27!} \cdot 3$$
 
 ```{python}
 import math
@@ -750,7 +750,7 @@ print(f"{res_b} mutaciones de una letra")
 ```
 
 \(c) Given a DNA sequence of length 28, how many double letter mutations are possible?
-  $$\binom{28}{2} \cdot 3^2$$
+ $$\frac{28!}{2!\,26!} \cdot 3^2$$
 
 ```{python}
 import math
